@@ -223,7 +223,7 @@
 
         <div class="modal__head">
           <p class="tag" data-modal-genre></p>
-          <h2 class="modal__title" id="modal-title" data-modal-title></h2>
+          <h2 class="modal__title" id="modal-title" tabindex="-1" data-modal-title></h2>
         </div>
 
         <div class="score" role="group" aria-label="Rating">
@@ -252,6 +252,11 @@
         <section class="modal__section" aria-labelledby="modal-about-label">
           <h3 class="modal__label" id="modal-about-label">About this game</h3>
           <p class="modal__desc" id="modal-desc" data-modal-desc></p>
+        </section>
+
+        <section class="modal__section" aria-labelledby="modal-related-label" data-modal-related hidden>
+          <h3 class="modal__label" id="modal-related-label">You May Also Like</h3>
+          <ul class="related-grid" data-modal-related-list></ul>
         </section>
 
         <div class="modal__actions" role="group" aria-label="Add to your collection" data-modal-actions></div>

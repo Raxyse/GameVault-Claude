@@ -2,6 +2,7 @@ import { esc, qs } from '../core/dom.js';
 import { getGame } from '../data/games.js';
 import { createActionButton } from './actions.js';
 import { createArt } from './art.js';
+import { renderRelated } from './related.js';
 
 /** Where the details were opened from, so "Back to …" matches the user's context. */
 const ORIGINS = { home: 'Home', discover: 'Discover', library: 'Library', wishlist: 'Wishlist' };
@@ -23,16 +24,23 @@ export function initModal() {
   const media = qs('[data-modal-media]', dialog);
   const actions = qs('[data-modal-actions]', dialog);
   const meter = qs('[data-modal-meter]', dialog);
+  const related = qs('[data-modal-related]', dialog);
   const text = (name, value) => {
     qs(`[data-modal-${name}]`, dialog).textContent = value;
   };
 
   let origin = DEFAULT_ORIGIN;
 
-  function open(id, from = DEFAULT_ORIGIN) {
+  /**
+   * Open the details for a game. Also used to move between games while the dialog is
+   * already open (recommendation cards): then the original "Back to …" context is kept.
+   */
+  function open(id, from) {
     const game = getGame(id);
     if (!game) return;
-    origin = from in ORIGINS ? from : DEFAULT_ORIGIN;
+    const wasOpen = dialog.open;
+    if (from in ORIGINS) origin = from;
+    else if (!wasOpen) origin = DEFAULT_ORIGIN;
 
     const [, mid] = game.palette;
     dialog.style.setProperty('--tint', mid); // per-game ambient glow
@@ -52,6 +60,8 @@ export function initModal() {
       .map((platform) => `<li class="tag tag--platform">${esc(platform)}</li>`)
       .join('');
 
+    renderRelated(related, game);
+
     actions.replaceChildren(
       createActionButton('library', game, { variant: 'labeled' }),
       createActionButton('wishlist', game, { variant: 'labeled' }),
@@ -59,13 +69,18 @@ export function initModal() {
     );
 
     meter.style.width = '0%';
-    if (typeof dialog.showModal === 'function') dialog.showModal();
-    else dialog.setAttribute('open', '');
+    if (!wasOpen) {
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+    }
     document.documentElement.classList.add('is-locked');
     qs('.modal__panel', dialog).scrollTop = 0;
     requestAnimationFrame(() => {
       meter.style.width = `${game.rating * 10}%`;
     });
+    // The clicked recommendation was just replaced; move focus to the new title so
+    // keyboard and screen-reader users land on the game they opened.
+    if (wasOpen) qs('[data-modal-title]', dialog).focus({ preventScroll: true });
   }
 
   function close() {

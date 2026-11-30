@@ -30,6 +30,45 @@
   }
 }
 
+/* ---------- Related games: compact rows on tablet/mobile ---------- */
+@media (max-width: 1020px) {
+  .related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .related-card__open {
+    grid-template-columns: 60px minmax(0, 1fr);
+    grid-template-areas:
+      "art body"
+      "art rating";
+    align-content: center;
+    align-items: center;
+    gap: 4px 12px;
+  }
+
+  .related-card__art {
+    grid-area: art;
+  }
+
+  .related-card__body {
+    grid-area: body;
+    align-self: end;
+  }
+
+  .related-card__rating {
+    position: static;
+    grid-area: rating;
+    align-self: start;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 520px) {
+  .related-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ---------- Mobile navigation ---------- */
 @media (max-width: 860px) {
   .nav-toggle {

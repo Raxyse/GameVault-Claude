@@ -1177,6 +1177,95 @@
   box-shadow: none;
 }
 
+/* ---------- Related games ("You May Also Like") ---------- */
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.related-card {
+  min-width: 0;
+}
+
+.related-card__open {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  text-align: left;
+  border-radius: var(--radius-sm);
+  background: rgba(148, 163, 255, 0.05);
+  border: 1px solid var(--border);
+  transition: transform 0.3s var(--ease), border-color 0.25s, background 0.25s, box-shadow 0.3s;
+}
+
+.related-card__open:hover,
+.related-card__open:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.6);
+  background: rgba(139, 92, 246, 0.1);
+  box-shadow: 0 14px 30px -14px rgba(99, 102, 241, 0.75);
+}
+
+.related-card__art {
+  display: block;
+  aspect-ratio: 2 / 3; /* full cover, same ratio as the main cards (no cropping) */
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.related-card__art .art img {
+  transition: transform 0.5s var(--ease);
+}
+
+.related-card__open:hover .related-card__art .art img,
+.related-card__open:focus-visible .related-card__art .art img {
+  transform: scale(1.07);
+}
+
+.related-card__body {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.related-card__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-height: 2.5em;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.related-card .tag {
+  max-width: 100%;
+  padding: 2px 8px;
+  overflow: hidden;
+  font-size: 0.68rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.related-card__rating {
+  top: 14px;
+  left: 14px;
+  padding: 2px 8px;
+  gap: 4px;
+  font-size: 0.72rem;
+}
+
 /* ---------- Toast ---------- */
 
 .toast-region {

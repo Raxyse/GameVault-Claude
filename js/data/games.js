@@ -17,6 +17,7 @@ export const games = [
     releaseDate: '2022-02-25',
     publisher: 'Bandai Namco Entertainment',
     platforms: ['PC', 'PS4', 'PS5', 'Xbox One', 'Xbox Series X|S'],
+    gameplay: ['Open World', 'Soulslike', 'Melee Combat', 'Boss Fights', 'Character Customization'],
     description:
       'Journey across the Lands Between, a vast open world of ruined castles, hidden dungeons and towering foes. Build your own character, master demanding combat, and uncover a mythic story crafted with George R. R. Martin.',
     palette: ['#2a1a05', '#a8741a', '#ffd36b'],
@@ -32,6 +33,7 @@ export const games = [
     releaseDate: '2023-08-03',
     publisher: 'Larian Studios',
     platforms: ['PC', 'PS5', 'Xbox Series X|S', 'macOS'],
+    gameplay: ['Turn-Based Combat', 'Party-Based', 'Choice & Consequence', 'Character Customization'],
     description:
       'Gather your party and return to the Forgotten Realms in a tale of fellowship, betrayal and the lure of absolute power. Every choice reshapes the story in this deep, turn-based Dungeons & Dragons adventure.',
     palette: ['#1a0b3a', '#7a2bd1', '#ff9ad5'],
@@ -47,6 +49,7 @@ export const games = [
     releaseDate: '2023-05-12',
     publisher: 'Nintendo',
     platforms: ['Switch'],
+    gameplay: ['Open World', 'Exploration', 'Puzzle Solving', 'Building', 'Melee Combat'],
     description:
       'Soar above Hyrule and delve into the depths below as Link. Fuse materials, build inventive vehicles and bend physics to solve puzzles in a sky-to-underground playground that rewards curiosity.',
     palette: ['#06263a', '#1fa3a0', '#c9ff8a'],
@@ -62,6 +65,7 @@ export const games = [
     releaseDate: '2020-09-17',
     publisher: 'Supergiant Games',
     platforms: ['PC', 'Switch', 'PS4', 'PS5', 'Xbox One', 'Xbox Series X|S'],
+    gameplay: ['Roguelike', 'Hack and Slash', 'Fast-Paced Combat', 'Melee Combat'],
     description:
       'Battle out of the Underworld as Zagreus, son of Hades. Fast, fluid combat, a gorgeous painted art style and a story that evolves with every escape attempt make each run feel fresh.',
     palette: ['#2b0508', '#d1252f', '#ffb347'],
@@ -77,6 +81,7 @@ export const games = [
     releaseDate: '2020-12-10',
     publisher: 'CD Projekt',
     platforms: ['PC', 'PS4', 'PS5', 'Xbox One', 'Xbox Series X|S'],
+    gameplay: ['Open World', 'Ranged Combat', 'Choice & Consequence', 'Character Customization'],
     description:
       'Become V, a mercenary chasing a one-of-a-kind implant through the neon sprawl of Night City. Hack, shoot and talk your way through a dense open world of corporate intrigue and street-level stories.',
     palette: ['#12062a', '#c9bd10', '#ff2e93'],
@@ -92,6 +97,7 @@ export const games = [
     releaseDate: '2017-02-24',
     publisher: 'Team Cherry',
     platforms: ['PC', 'Switch', 'PS4', 'Xbox One', 'macOS', 'Linux'],
+    gameplay: ['Metroidvania', '2D Platforming', 'Exploration', 'Melee Combat', 'Boss Fights'],
     description:
       'Descend into Hallownest, a sprawling insect kingdom of forgotten caverns and haunting melodies. Precise combat, memorable bosses and a hand-drawn world make exploration endlessly rewarding.',
     palette: ['#050a18', '#2a4d8f', '#cfe3ff'],
@@ -107,6 +113,7 @@ export const games = [
     releaseDate: '2018-01-25',
     publisher: 'Maddy Makes Games',
     platforms: ['PC', 'Switch', 'PS4', 'Xbox One', 'macOS', 'Linux'],
+    gameplay: ['2D Platforming', 'Precision Platforming'],
     description:
       'Help Madeline climb Celeste Mountain in a tight, heartfelt platformer about perseverance and anxiety. Razor-sharp controls and generous assist options make it welcoming to every kind of player.',
     palette: ['#1b1040', '#e0529c', '#7fe3ff'],
@@ -122,6 +129,7 @@ export const games = [
     releaseDate: '2016-02-26',
     publisher: 'ConcernedApe',
     platforms: ['PC', 'Switch', 'PS4', 'Xbox One', 'Mobile'],
+    gameplay: ['Farming', 'Life Simulation', 'Crafting', 'Relationship Building'],
     description:
       'Inherit your grandfather’s old farm and build a new life in Pelican Town. Grow crops, raise animals, explore caves and befriend the villagers at a pace that is entirely your own.',
     palette: ['#0f2a14', '#4fa83d', '#ffe27a'],
@@ -137,6 +145,7 @@ export const games = [
     releaseDate: '2022-11-09',
     publisher: 'Sony Interactive Entertainment',
     platforms: ['PS4', 'PS5', 'PC'],
+    gameplay: ['Melee Combat', 'Boss Fights'],
     description:
       'Kratos and Atreus travel across the Nine Realms as Fimbulwinter tightens its grip and Ragnarök looms. Weighty combat, cinematic set pieces and a moving father-and-son story drive this Norse epic.',
     palette: ['#06121f', '#3b7ea8', '#e8f6ff'],
@@ -152,6 +161,7 @@ export const games = [
     releaseDate: '2018-10-26',
     publisher: 'Rockstar Games',
     platforms: ['PC', 'PS4', 'Xbox One'],
+    gameplay: ['Open World', 'Ranged Combat', 'Exploration'],
     description:
       'Ride with Arthur Morgan and the Van der Linde gang across a living, breathing American frontier in 1899. An astonishingly detailed world and an unforgettable cast anchor this outlaw saga.',
     palette: ['#2a0e06', '#c2562a', '#ffcf8a'],
@@ -167,6 +177,7 @@ export const games = [
     releaseDate: '2011-04-19',
     publisher: 'Valve',
     platforms: ['PC', 'PS3', 'Xbox 360', 'macOS', 'Linux'],
+    gameplay: ['Puzzle Solving', 'Physics Puzzles', 'Co-op'],
     description:
       'Return to Aperture Science and think with portals again, now with gels, light bridges and a sharp-tongued cast. Brilliantly paced puzzles and razor-witty writing make this a timeless classic.',
     palette: ['#06142a', '#2487e8', '#ffa63d'],
@@ -182,6 +193,7 @@ export const games = [
     releaseDate: '2020-03-20',
     publisher: 'Bethesda Softworks',
     platforms: ['PC', 'PS4', 'PS5', 'Xbox One', 'Xbox Series X|S', 'Switch'],
+    gameplay: ['Ranged Combat', 'Fast-Paced Combat'],
     description:
       'Rip and tear through the armies of Hell in a lightning-fast shooter that rewards aggression. Chain weapons, glory kills and movement into a relentless, heavy-metal ballet of destruction.',
     palette: ['#1c0303', '#d41f1f', '#ffb000'],

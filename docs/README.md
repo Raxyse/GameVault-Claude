@@ -21,7 +21,7 @@ Then open <http://localhost:8080>.
 | Hero | Headline, search form, popular-genre shortcuts, featured artwork (opens details) |
 | Trending | 12 game cards with cover, title, genre, year, rating and hover effects |
 | Search & filter | Title search (accent-insensitive), sort by trending / rating / year / title, and one **Filters** button that opens a panel with genre, platform (All / PC / PlayStation / Xbox / Nintendo), rating min–max and release-year min–max; active-filter count badge, removable pills, Apply / Reset / Clear filters |
-| Details | Native `<dialog>`: framed cover poster, genre + platform badges, rating score, release date/year, developer, publisher, description, Library / Wishlist / Favorites buttons, contextual "Back to …" button (Esc, ✕ and outside-click also close) |
+| Details | Native `<dialog>`: framed cover poster, genre + platform badges, rating score, release date/year, developer, publisher, description, Library / Wishlist / Favorites buttons, contextual "Back to …" button (Esc, ✕ and outside-click also close), and a **You May Also Like** section of up to 4 recommended games |
 | Collections | Favorites (heart), Library and Wishlist; persisted in `localStorage`, synced across tabs |
 | Resilience | Image failure falls back to a generated title card; storage failure falls back to memory |
 
@@ -45,12 +45,15 @@ js/
     storage.js              Guarded localStorage read/write
     store.js                Favorites/library/wishlist state + subscribe()
     filters.js              Pure search / filter (genre, platform, rating, year) / sort logic + validation
+    recommendations.js      Eligibility + similarity scoring behind "You May Also Like" (pure, no DOM)
+    genre-compatibility.js  Explicit genre compatibility rules for recommendations
   ui/
     icons.js                Inline SVG icon set
     art.js                  Cover image with graceful fallback
     actions.js              Toggle buttons (one factory, one delegated handler)
     card.js                 Game card component
     modal.js                Details dialog
+    related.js              "You May Also Like" cards inside the details dialog
     toast.js                Feedback toasts
     nav.js                  Header, mobile menu, active link
     hero.js                 Featured art, hero search, genre shortcuts
@@ -91,6 +94,37 @@ New genres automatically appear in the Filters panel.
 - **Rating / year ranges:** both bounds are optional (empty = no limit) and inclusive. Rating uses at most one decimal
   (0–10); years are whole numbers (1950–2100). Invalid ranges show an inline message and disable Apply.
 - Hero search and genre shortcuts clear all filters first (sort is kept), so a lingering filter can't hide results.
+
+## Recommendations ("You May Also Like")
+
+`recommend(game, catalog)` in `js/core/recommendations.js` works in two steps.
+
+**1. Eligibility (mandatory): primary genre.** Rules live in `js/core/genre-compatibility.js`.
+Genres are compared as whole labels, never by substring or word, so "Action RPG" is *not* "RPG" and "Roguelike" is
+not "Action RPG". The same genre is always compatible; any other pair must be listed in `GENRE_COMPATIBILITY`
+with a reason:
+
+| Pair | Condition |
+| --- | --- |
+| Action RPG ↔ Action | must also share at least one `gameplay` tag |
+| Metroidvania ↔ Platformer | must also share at least one `gameplay` tag |
+
+Keep that list short and only add pairs that genuinely play alike. Gameplay, platform and rating can never make a
+game of an incompatible genre eligible.
+
+**2. Ranking (eligible games only)**, a weighted sum where each overlap is a Jaccard value (shared ÷ distinct, 0–1):
+
+| Factor | Weight | How it is measured |
+| --- | --- | --- |
+| Genre | 45 | 1 for the same genre, 0.5 for an explicitly compatible one |
+| Gameplay | 30 | Overlap of the game's `gameplay` tags (case-insensitive), e.g. Melee Combat, Exploration |
+| Platform | 15 | Overlap of `platforms`; a 6-platform game is only a partial match for a 3-platform one |
+| Rating | 10 | Quality bonus, 0 at 5.0 → full at 10 |
+
+The open game never appears, a game appears once, and at most 4 are shown — results are never padded; with none
+eligible the section is hidden. Ties are broken by rating, then title (A–Z). A card's tooltip shows why it was suggested.
+
+Catalog tip: give every game one primary `genre` label and a few `gameplay` tags drawn from a consistent vocabulary.
 
 ## Notes
 
