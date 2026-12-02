@@ -1321,3 +1321,58 @@
     transform: translateY(14px) scale(0.96);
   }
 }
+
+/* ---------- Recently viewed row ---------- */
+
+.section--recent {
+  padding-block: clamp(28px, 4vw, 44px);
+  border-top: 1px solid var(--border);
+}
+
+.section--recent .section__head {
+  margin-bottom: 8px;
+}
+
+.section--recent .section__head h2 {
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+}
+
+/* One horizontally scrollable row. Padding leaves room for the card's hover lift and glow,
+   which an overflow container would otherwise clip; the negative margin keeps alignment. */
+.recent-row {
+  display: flex;
+  gap: 16px;
+  margin: 0 -14px;
+  padding: 18px 14px 30px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 14px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.5) transparent;
+}
+
+.recent-row > .game-card {
+  flex: 0 0 clamp(150px, 17vw, 200px);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.recent-row > .game-card .game-card__body {
+  padding: 12px 14px 14px;
+}
+
+.recent-row > .game-card .game-card__title {
+  font-size: 0.95rem;
+}
+
+.recent-row::-webkit-scrollbar {
+  height: 8px;
+}
+
+.recent-row::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.45);
+}

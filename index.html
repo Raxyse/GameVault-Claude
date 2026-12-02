@@ -81,6 +81,21 @@
       </div>
     </section>
 
+    <!-- RECENTLY VIEWED (hidden until a game has been opened) -->
+    <section class="section section--recent" id="recent" aria-labelledby="recent-title" data-recent hidden>
+      <div class="container">
+        <header class="section__head">
+          <div>
+            <p class="eyebrow">Jump back in</p>
+            <h2 id="recent-title">Recently Viewed</h2>
+          </div>
+          <p class="section__meta" data-recent-count aria-live="polite"></p>
+        </header>
+
+        <ul class="recent-row" data-grid="recent" aria-label="Recently viewed games"></ul>
+      </div>
+    </section>
+
     <!-- DISCOVER / TRENDING -->
     <section class="section" id="discover" aria-labelledby="discover-title">
       <div class="container">

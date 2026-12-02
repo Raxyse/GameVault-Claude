@@ -1,11 +1,12 @@
 import { esc, qs } from '../core/dom.js';
+import { recordView } from '../core/history.js';
 import { getGame } from '../data/games.js';
 import { createActionButton } from './actions.js';
 import { createArt } from './art.js';
 import { renderRelated } from './related.js';
 
 /** Where the details were opened from, so "Back to …" matches the user's context. */
-const ORIGINS = { home: 'Home', discover: 'Discover', library: 'Library', wishlist: 'Wishlist' };
+const ORIGINS = { home: 'Home', recent: 'Home', discover: 'Discover', library: 'Library', wishlist: 'Wishlist' };
 const DEFAULT_ORIGIN = 'discover';
 
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
@@ -78,6 +79,8 @@ export function initModal() {
     requestAnimationFrame(() => {
       meter.style.width = `${game.rating * 10}%`;
     });
+    // Remember this view (newest first). Done once the dialog is showing, so only real views count.
+    recordView(game.id);
     // The clicked recommendation was just replaced; move focus to the new title so
     // keyboard and screen-reader users land on the game they opened.
     if (wasOpen) qs('[data-modal-title]', dialog).focus({ preventScroll: true });
