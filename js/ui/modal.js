@@ -4,9 +4,10 @@ import { getGame } from '../data/games.js';
 import { createActionButton } from './actions.js';
 import { createArt } from './art.js';
 import { renderRelated } from './related.js';
+import { createTrackerButton } from './tracker-actions.js';
 
 /** Where the details were opened from, so "Back to …" matches the user's context. */
-const ORIGINS = { home: 'Home', recent: 'Home', discover: 'Discover', library: 'Library', wishlist: 'Wishlist' };
+const ORIGINS = { home: 'Home', recent: 'Home', discover: 'Discover', library: 'Library', wishlist: 'Wishlist', statistics: 'Statistics' };
 const DEFAULT_ORIGIN = 'discover';
 
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
@@ -24,6 +25,7 @@ export function initModal() {
   const dialog = qs('#game-modal');
   const media = qs('[data-modal-media]', dialog);
   const actions = qs('[data-modal-actions]', dialog);
+  const tracker = qs('[data-modal-tracker]', dialog);
   const meter = qs('[data-modal-meter]', dialog);
   const related = qs('[data-modal-related]', dialog);
   const text = (name, value) => {
@@ -68,6 +70,7 @@ export function initModal() {
       createActionButton('wishlist', game, { variant: 'labeled' }),
       createActionButton('favorites', game, { variant: 'labeled' }),
     );
+    tracker.replaceChildren(createTrackerButton(game));
 
     meter.style.width = '0%';
     if (!wasOpen) {

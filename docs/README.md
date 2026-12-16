@@ -19,6 +19,7 @@ Then open <http://localhost:8080>.
 | --- | --- |
 | Navigation | Sticky header with Home / Discover / Library / Wishlist, live count badges, active-section highlight, mobile menu |
 | Hero | Headline, search form, popular-genre shortcuts, featured artwork (opens details) |
+| Statistics Dashboard | `#statistics` section: 5 summary cards (Tracked, Currently Playing, Completed, Total Playtime, Completion Rate), Progress Analytics (status donut, average progress, per-game progress), Gaming Insights (most played, genre distribution, average playtime), an Activity Overview timeline, plus the Game Tracker: a list of tracked games with status, progress, playtime, Edit and Remove, an Add Game picker (Library games) and "Add to Tracker" in Game Details. Updates live and across tabs |
 | Recently Viewed | A compact, horizontally scrollable row between the hero and Discover with the last 10 games whose details you opened (newest first, no duplicates). Hidden until you have opened a game; saved in `localStorage` |
 | Trending | 12 game cards with cover, title, genre, year, rating and hover effects |
 | Search & filter | Title search (accent-insensitive), sort by trending / rating / year / title, and one **Filters** button that opens a panel with genre, platform (All / PC / PlayStation / Xbox / Nintendo), rating min–max and release-year min–max; active-filter count badge, removable pills, Apply / Reset / Clear filters |
@@ -46,6 +47,9 @@ js/
     storage.js              Guarded localStorage read/write
     store.js                Favorites/library/wishlist state + subscribe()
     filters.js              Pure search / filter (genre, platform, rating, year) / sort logic + validation
+    tracker.js              Tracker data layer (status, progress, playtime per game): validation, storage, subscribe (used by the Statistics UI, unchanged)
+    statistics.js           Pure dashboard calculations (completion rate, distributions, averages, timeline); no DOM or storage
+    tracker-format.js       Pure helpers for the Tracker UI: labels, playtime/date conversion, summary numbers
     history.js              Recently viewed ids: record / list / subscribe, own storage key (pure, no DOM)
     recommendations.js      Eligibility + similarity scoring behind "You May Also Like" (pure, no DOM)
     genre-compatibility.js  Explicit genre compatibility rules for recommendations
@@ -56,6 +60,11 @@ js/
     card.js                 Game card component
     modal.js                Details dialog
     related.js              "You May Also Like" cards inside the details dialog
+    statistics-dashboard.js Dashboard panels (SVG donut, bars, timeline); re-renders from subscribeTracker()
+    tracker.js              Statistics section: summary cards, list, remove confirmation, live updates
+    tracker-actions.js      "Add to Tracker" button (Game Details) + shared add / success / unsaved-warning handling
+    tracker-editor.js       Edit dialog (status, progress, playtime, dates, notes); sends only changed fields
+    tracker-picker.js       Add Game dialog (Library games only, title search)
     recent.js               "Recently Viewed" row (reuses game cards; refocuses the card after the dialog closes)
     toast.js                Feedback toasts
     nav.js                  Header, mobile menu, active link
@@ -143,6 +152,65 @@ Catalog tip: give every game one primary `genre` label and a few `gameplay` tags
   Cards opened from it show "Back to Home" (`recent: 'Home'` in `ORIGINS`).
 - **Focus:** opening a card moves it to the front, which re-creates the button behind the open dialog, so the browser
   cannot return focus to it. `recent.js` focuses the new card when the dialog closes.
+
+## Tracker data layer (Phase 1, no UI yet)
+
+`js/core/tracker.js` stores which games the user tracks. It is not imported by the app yet; later features
+(progress tracker, statistics, achievements, platform sync) build on it.
+
+- **Storage:** its own key `gamevault:tracker:v1` → `{ version: 1, games: [], achievements: { gamevault: {}, games: {} }, settings: {} }`.
+  It never reads or writes `gamevault:v1` or `gamevault:recent:v1`, and tracking a game never adds it to (or removes it
+  from) Library, Favorites or Wishlist.
+- **Record:** `gameId` (must exist in the catalog), `status` (`plan-to-play` | `playing` | `on-hold` | `completed` |
+  `dropped`), `progress` (0–100 or `null`), `playtimeMinutes` (≥ 0), `startedAt` / `completedAt` / `lastPlayedAt`
+  (ISO 8601 or `null`, normalised to UTC), `notes`, `platforms`, `sources`, `createdAt`, `updatedAt`.
+- **API:** `getTrackerGames()`, `getTrackedGame(id)`, `isTracked(id)`, `addToTracker(id, initialData?, options?)`,
+  `updateTrackerGame(id, updates, options?)`, `removeFromTracker(id)`, `subscribeTracker(cb)`, `getTrackerDiagnostics()`.
+  Reads return copies. Mutations never throw; they return `{ ok: true, changed, persisted, game }` or
+  `{ ok: false, error: { code, message, field? } }`. `changed: false` means nothing needed changing (no write, no
+  notification). `persisted: false` means LocalStorage refused the write: the change still works in memory but will be lost
+  on reload, so show it as unsaved.
+- **Rules:** updates are all-or-nothing; `gameId`, `createdAt`, `updatedAt` and `sources` can't be edited. `updatedAt` moves
+  only on a real change. `lastPlayedAt` is set when progress or playtime goes *up*. Status → `playing` sets `startedAt` if
+  empty; status → `completed` sets progress 100 and `completedAt` if empty; `completedAt` is kept when leaving
+  `completed`. Reaching 100% never completes a game, and a completed game can't be given progress below 100.
+- **Sources:** `sources.status|progress|playtime` is `manual` (all user edits), or `steam` / `calculated` (reserved). A
+  non-manual write cannot overwrite a manual value unless the caller passes `overwriteManual: true`.
+- **Integrity:** on load each record is validated on its own — unusable ones (unknown game, duplicate, not an object) are
+  skipped, invalid fields are reset to defaults, and valid records are kept (see `getTrackerDiagnostics()`). Loading never
+  writes. Data saved by a newer version (`version` > 1) is read-only and never overwritten. Before each change the module
+  picks up edits made by another tab, and `storage` events keep open tabs in sync.
+
+## Tracker UI (Phase 2)
+
+The UI only calls the Phase 1 API (`js/core/tracker.js`, unchanged); it has no storage or validation of its own.
+
+- **Add to Tracker:** a button in Game Details (every origin: Discover, Library, Wishlist, Recent, recommendations). Adds with defaults
+  (Plan to Play), shows a toast, then reads "Tracked · Edit progress" and opens the editor. Never adds to Library/Favorites/Wishlist.
+- **Add Game (Statistics):** picker listing only Library games, title search, tracked games marked and not re-addable.
+- **Edit:** only fields you changed are sent; the core decides what is valid (inline errors, input kept on failure, closes only on success).
+  If storage is unavailable (`persisted: false`) a warning toast and a banner say the change will not survive a reload.
+- **Remove:** asks for confirmation; Library, Favorites, Wishlist and Recently Viewed are untouched.
+- **Live updates:** one `subscribeTracker` subscription per component (no polling); other tabs update through the core's storage listener.
+- Dates are shown and entered in the viewer's local time zone; "Completed At earlier than Started At" is checked in the editor only.
+
+## Statistics dashboard (Phase 3)
+
+Everything comes from the saved Tracker (`getTrackerGames()`), never from the whole catalog and never from sample data.
+Calculations are in `js/core/statistics.js` (pure, unit-tested); `js/ui/statistics-dashboard.js` only renders, and re-renders
+through `subscribeTracker()` (so Add / Edit / Remove and changes from other tabs show up without a reload).
+
+| Statistic | Rule |
+|---|---|
+| Completion Rate | games with status `completed` ÷ tracked games × 100 (0% when nothing is tracked). Progress 100% without the Completed status does not count |
+| Total Playtime | sum of `playtimeMinutes` of every tracked game (shown with `formatPlaytime`) |
+| Status Distribution | count and share of tracked games for each of the five statuses (donut + legend with counts and %) |
+| Average Progress | mean of the `progress` values that are set; `null` is left out (not 0). Shows how many games were used. "Not available" when none |
+| Individual Progress | each tracked game with cover, status, bar and % or "Not set" |
+| Most Played | up to 5 tracked games with playtime > 0, highest first (ties by title) |
+| Genre Distribution | tracked games grouped by catalog genre (`getGame`), count and % of tracked games |
+| Average Playtime | total playtime ÷ **all** tracked games (not only those with playtime) |
+| Recent Activity | events proven by saved timestamps: *Added to Tracker* (`createdAt`), *Started playing* (`startedAt`), *Completed* (`completedAt`, only while the status is Completed), *Last played* (`lastPlayedAt`). Invalid or empty timestamps are skipped. First 10 shown, "Show all" for the rest. **It is not a play-session history** (the Tracker does not record sessions) |
 
 ## Notes
 

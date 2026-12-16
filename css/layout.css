@@ -396,3 +396,10 @@
   font-size: 0.85rem;
   color: var(--text-dim);
 }
+
+/* Short intro under a section heading */
+.section__lead {
+  max-width: 56ch;
+  margin-top: 12px;
+  color: var(--text-muted);
+}

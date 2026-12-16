@@ -317,3 +317,134 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Game Tracker ---------- */
+@media (max-width: 1020px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .stat-grid {
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .section--tracker .section__head > .btn {
+    width: 100%;
+  }
+
+  /* Stacked entry: small cover beside the details, buttons on their own full-width row */
+  .tracker-item {
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .tracker-item__cover {
+    width: 64px;
+  }
+
+  .tracker-item__actions {
+    grid-column: 1 / -1;
+  }
+
+  .tracker-item__actions .btn {
+    flex: 1;
+    min-height: 44px;
+  }
+
+  .tracker-item__stats {
+    gap: 10px 24px;
+  }
+
+  .field input,
+  .field textarea {
+    min-height: 48px;
+    font-size: 1rem; /* 16px keeps iOS from zooming into the field */
+  }
+
+  .field textarea {
+    min-height: 110px;
+  }
+
+  .field-pair {
+    gap: 10px;
+  }
+
+  .picker-item {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+
+  .picker-item__btn {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 380px) {
+  .field-pair {
+    grid-template-columns: minmax(0, 1fr); /* date pickers need room */
+  }
+
+  .stat-card__label {
+    letter-spacing: 0.08em;
+  }
+
+  .picker-item {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding-right: 8px;
+  }
+
+  .picker-item__btn {
+    padding-inline: 10px;
+  }
+
+  .picker-item__body .tag {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ---------- Statistics dashboard (Phase 3) ---------- */
+
+@media (max-width: 1020px) {
+  .stat-grid > .stat-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .dash-grid--progress,
+  .dash-grid--insights {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+  }
+
+  .dash-grid--insights .dash-panel { grid-area: auto; }
+  .dash-panel--wide { grid-column: auto; }
+}
+
+@media (max-width: 720px) {
+  .dash { gap: 40px; margin-bottom: 40px; }
+  .dash-panel { padding: 18px 16px; }
+  .prog-list { grid-template-columns: minmax(0, 1fr); }
+  .donut-wrap { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 18px; }
+  .donut { width: min(100%, 190px); }
+  .legend { width: 100%; }
+  .dash-more { width: 100%; min-height: 44px; }
+  .link-title { min-height: 24px; }
+}
+
+@media (max-width: 380px) {
+  .rank-row { grid-template-columns: 1.4ch 36px minmax(0, 1fr); gap: 10px; }
+  .rank-row__time { grid-column: 3; }
+  .mini-cover { width: 36px; }
+  .prog-row { grid-template-columns: 36px minmax(0, 1fr); gap: 10px; padding: 10px; }
+  .legend__item { gap: 8px; font-size: 0.88rem; }
+}

@@ -2,6 +2,8 @@ import { esc, qs } from '../core/dom.js';
 import { icon } from './icons.js';
 
 const VISIBLE_MS = 2600;
+const WARNING_MS = 7000; // warnings (e.g. "not saved") stay long enough to read
+const TONE_ICONS = { success: 'check', info: 'info', warning: 'alert' };
 let region;
 
 // The region is a manual popover so toasts render above an open <dialog>.
@@ -32,16 +34,21 @@ function dismiss(toast) {
   }, 300);
 }
 
-export function showToast(message) {
+/**
+ * @param {string} message
+ * @param {{tone?: 'success'|'info'|'warning', duration?: number}} options  success is the default
+ */
+export function showToast(message, { tone = 'success', duration } = {}) {
   region ??= qs('[data-toast-region]');
   if (!region) return;
 
   const toast = document.createElement('div');
-  toast.className = 'toast';
-  toast.innerHTML = `${icon('check', 18)}<span>${esc(message)}</span>`;
+  toast.className = `toast toast--${tone}`;
+  if (tone === 'warning') toast.setAttribute('role', 'alert');
+  toast.innerHTML = `${icon(TONE_ICONS[tone] ?? 'check', 18)}<span>${esc(message)}</span>`;
   region.append(toast);
   while (region.children.length > 3) region.firstElementChild.remove();
 
   openRegion();
-  setTimeout(() => dismiss(toast), VISIBLE_MS);
+  setTimeout(() => dismiss(toast), duration ?? (tone === 'warning' ? WARNING_MS : VISIBLE_MS));
 }

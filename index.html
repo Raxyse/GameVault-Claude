@@ -42,6 +42,7 @@
               Wishlist <span class="badge" data-count="wishlist" data-hide-zero hidden>0</span>
             </a>
           </li>
+          <li><a class="site-nav__link" href="#statistics" data-nav-link="statistics">Statistics</a></li>
         </ul>
       </nav>
 
@@ -205,6 +206,120 @@
         </div>
       </div>
     </section>
+
+    <!-- STATISTICS: game progress tracker -->
+    <section class="section section--collection section--tracker" id="statistics" aria-labelledby="statistics-title" data-tracker>
+      <div class="container">
+        <header class="section__head">
+          <div>
+            <p class="eyebrow">Progress</p>
+            <h2 id="statistics-title">Statistics</h2>
+            <p class="section__lead">
+              Keep track of what you’re playing: set a status, log your progress and playtime, and see your totals at a glance.
+            </p>
+          </div>
+          <button class="btn btn--primary" type="button" aria-haspopup="dialog" data-tracker-add-open>
+            <span data-icon="plus" data-icon-size="18" aria-hidden="true"></span> Add Game
+          </button>
+        </header>
+
+        <p class="tracker-warning" role="status" data-tracker-warning hidden>
+          <span data-icon="alert" data-icon-size="20" aria-hidden="true"></span>
+          <span>Your changes aren’t being saved. Browser storage is unavailable or full, so the tracker is only kept in memory and will be lost when you reload this page.</span>
+        </p>
+
+        <ul class="stat-grid" aria-label="Tracker summary" data-tracker-summary>
+          <li class="stat-card">
+            <span class="stat-card__label">Tracked Games</span>
+            <strong class="stat-card__value" data-stat="tracked">0</strong>
+          </li>
+          <li class="stat-card">
+            <span class="stat-card__label">Currently Playing</span>
+            <strong class="stat-card__value" data-stat="playing">0</strong>
+          </li>
+          <li class="stat-card">
+            <span class="stat-card__label">Completed</span>
+            <strong class="stat-card__value" data-stat="completed">0</strong>
+          </li>
+          <li class="stat-card">
+            <span class="stat-card__label">Total Playtime</span>
+            <strong class="stat-card__value" data-stat="playtime">0h</strong>
+          </li>
+          <li class="stat-card">
+            <span class="stat-card__label">Completion Rate</span>
+            <strong class="stat-card__value" data-stat="completion">0%</strong>
+          </li>
+        </ul>
+
+
+        <div class="dash" data-dashboard>
+          <section class="dash-group" aria-labelledby="dash-progress-title">
+            <h3 class="dash-group__title" id="dash-progress-title">Progress Analytics</h3>
+            <div class="dash-grid dash-grid--progress">
+              <article class="dash-panel" aria-labelledby="dash-status-title">
+                <h4 class="dash-panel__title" id="dash-status-title">Status Distribution</h4>
+                <div data-dash="status"></div>
+              </article>
+              <article class="dash-panel" aria-labelledby="dash-avgprogress-title">
+                <h4 class="dash-panel__title" id="dash-avgprogress-title">Average Progress</h4>
+                <div data-dash="avg-progress"></div>
+              </article>
+              <article class="dash-panel dash-panel--wide" aria-labelledby="dash-progress-list-title">
+                <h4 class="dash-panel__title" id="dash-progress-list-title">Individual Progress</h4>
+                <div data-dash="progress"></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="dash-group" aria-labelledby="dash-insights-title">
+            <h3 class="dash-group__title" id="dash-insights-title">Gaming Insights</h3>
+            <div class="dash-grid dash-grid--insights">
+              <article class="dash-panel dash-panel--most" aria-labelledby="dash-most-title">
+                <h4 class="dash-panel__title" id="dash-most-title">Most Played Games</h4>
+                <div data-dash="most-played"></div>
+              </article>
+              <article class="dash-panel dash-panel--genre" aria-labelledby="dash-genre-title">
+                <h4 class="dash-panel__title" id="dash-genre-title">Genre Distribution</h4>
+                <div data-dash="genres"></div>
+              </article>
+              <article class="dash-panel dash-panel--avg" aria-labelledby="dash-avgplay-title">
+                <h4 class="dash-panel__title" id="dash-avgplay-title">Average Playtime</h4>
+                <div data-dash="avg-playtime"></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="dash-group" aria-labelledby="dash-activity-title">
+            <h3 class="dash-group__title" id="dash-activity-title">Activity Overview</h3>
+            <article class="dash-panel" aria-labelledby="dash-timeline-title">
+              <h4 class="dash-panel__title" id="dash-timeline-title">Recent Activity</h4>
+              <p class="dash-note">Built from the dates saved in your Tracker (when a game was added, started, completed and last played). It is not a log of individual play sessions.</p>
+              <div data-dash="activity"></div>
+              <button class="btn btn--ghost btn--sm dash-more" type="button" data-dash-more aria-expanded="false" hidden></button>
+            </article>
+          </section>
+        </div>
+
+        <div class="tracker-head">
+          <h3 id="tracker-list-title">Game Tracker</h3>
+          <p class="section__meta" data-tracker-count aria-live="polite"></p>
+        </div>
+
+        <ul class="tracker-list" aria-labelledby="tracker-list-title" data-tracker-list hidden></ul>
+
+        <div class="empty-state" data-tracker-empty>
+          <span class="empty-state__icon" data-icon="chart" data-icon-size="28" aria-hidden="true"></span>
+          <h3>No games tracked yet</h3>
+          <p>
+            Tracker keeps your status, progress and playtime for the games you play.
+            Add a game from your Library here, or use <strong>Add to Tracker</strong> in any game’s details.
+          </p>
+          <button class="btn btn--primary" type="button" aria-haspopup="dialog" data-tracker-add-open>
+            <span data-icon="plus" data-icon-size="18" aria-hidden="true"></span> Add Game
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -275,6 +390,7 @@
         </section>
 
         <div class="modal__actions" role="group" aria-label="Add to your collection" data-modal-actions></div>
+        <div class="modal__tracker" role="group" aria-label="Game tracker" data-modal-tracker></div>
         <p class="modal__note">Ratings and catalog details are demo data for GameVault.</p>
       </div>
     </div>
@@ -347,6 +463,145 @@
         </div>
       </footer>
     </form>
+  </dialog>
+
+  <!-- TRACKER: edit progress (drawer on desktop/tablet, bottom sheet on mobile) -->
+  <dialog class="drawer tracker-editor" id="tracker-editor" aria-labelledby="tracker-editor-title">
+    <form class="drawer__panel" id="tracker-editor-form" novalidate>
+      <header class="drawer__head">
+        <div>
+          <p class="eyebrow" data-editor-game>Tracker</p>
+          <h2 id="tracker-editor-title">Edit progress</h2>
+        </div>
+        <button class="icon-btn" type="button" data-editor-close aria-label="Close editor">
+          <span data-icon="close" aria-hidden="true"></span>
+        </button>
+      </header>
+
+      <div class="drawer__body">
+        <p class="form-error" id="editor-form-error" role="alert" data-editor-error hidden></p>
+
+        <fieldset class="filter-group">
+          <legend>Status</legend>
+          <div class="chip-row" role="radiogroup" aria-label="Status" data-editor-statuses></div>
+          <p class="field-hint" id="editor-status-hint" data-editor-status-hint></p>
+          <p class="field-error" id="editor-status-error" role="alert" data-editor-field-error="status" hidden></p>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend>Progress</legend>
+          <label class="field">
+            <span>Progress (%)</span>
+            <input type="number" name="progress" inputmode="decimal" step="any" min="0" max="100" placeholder="Not set" aria-describedby="editor-progress-hint editor-progress-error">
+          </label>
+          <p class="field-hint" id="editor-progress-hint">0–100. Leave it empty to keep progress unset. Reaching 100% does not mark a game Completed; choose the Completed status for that.</p>
+          <p class="field-error" id="editor-progress-error" role="alert" data-editor-field-error="progress" hidden></p>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend>Playtime</legend>
+          <div class="field-pair">
+            <label class="field">
+              <span>Hours</span>
+              <input type="number" name="hours" inputmode="numeric" step="1" min="0" placeholder="0" aria-describedby="editor-playtime-error">
+            </label>
+            <label class="field">
+              <span>Minutes</span>
+              <input type="number" name="minutes" inputmode="numeric" step="1" min="0" max="59" placeholder="0" aria-describedby="editor-playtime-error">
+            </label>
+          </div>
+          <p class="field-error" id="editor-playtime-error" role="alert" data-editor-field-error="playtime" hidden></p>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend>Dates</legend>
+          <div class="field-pair">
+            <label class="field">
+              <span>Started at</span>
+              <input type="date" name="startedAt" aria-describedby="editor-startedAt-error">
+            </label>
+            <label class="field">
+              <span>Completed at</span>
+              <input type="date" name="completedAt" aria-describedby="editor-completedAt-error">
+            </label>
+          </div>
+          <p class="field-error" id="editor-startedAt-error" role="alert" data-editor-field-error="startedAt" hidden></p>
+          <p class="field-error" id="editor-completedAt-error" role="alert" data-editor-field-error="completedAt" hidden></p>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend>Notes</legend>
+          <label class="field">
+            <span class="visually-hidden">Notes</span>
+            <textarea name="notes" rows="4" placeholder="Anything worth remembering…" aria-describedby="editor-notes-count editor-notes-error"></textarea>
+          </label>
+          <p class="field-hint" id="editor-notes-count" data-editor-notes-count></p>
+          <p class="field-error" id="editor-notes-error" role="alert" data-editor-field-error="notes" hidden></p>
+        </fieldset>
+      </div>
+
+      <footer class="drawer__foot">
+        <div class="drawer__actions">
+          <button class="btn btn--ghost" type="button" data-editor-cancel>Cancel</button>
+          <button class="btn btn--primary" type="submit">Save changes</button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- TRACKER: pick a Library game to track -->
+  <dialog class="drawer tracker-picker" id="tracker-picker" aria-labelledby="tracker-picker-title">
+    <div class="drawer__panel">
+      <header class="drawer__head">
+        <div>
+          <p class="eyebrow">Tracker</p>
+          <h2 id="tracker-picker-title">Add Game</h2>
+        </div>
+        <button class="icon-btn" type="button" data-picker-close aria-label="Close Add Game">
+          <span data-icon="close" aria-hidden="true"></span>
+        </button>
+      </header>
+
+      <div class="drawer__body">
+        <p class="picker-intro">
+          Choose a game from your Library to start tracking it. You can also add any game from its
+          <strong>Game Details</strong> with <strong>Add to Tracker</strong>.
+        </p>
+
+        <div class="search-field" role="search">
+          <label class="visually-hidden" for="tracker-picker-search">Search your Library by title</label>
+          <span class="search-field__icon" data-icon="search" aria-hidden="true"></span>
+          <input id="tracker-picker-search" type="search" placeholder="Search your Library…" autocomplete="off" data-picker-search>
+        </div>
+        <p class="field-hint" data-picker-count aria-live="polite"></p>
+
+        <ul class="picker-list" aria-label="Games in your Library" data-picker-list></ul>
+
+        <div class="empty-state" data-picker-empty hidden>
+          <span class="empty-state__icon" data-icon="library" data-icon-size="28" aria-hidden="true"></span>
+          <h3 data-picker-empty-title>Your Library is empty</h3>
+          <p data-picker-empty-text>Add games to your Library from Discover, then pick them here. You can also add any game to the Tracker from its Game Details.</p>
+          <a class="btn btn--primary" href="#discover" data-picker-browse>Browse games</a>
+        </div>
+      </div>
+
+      <footer class="drawer__foot">
+        <button class="btn btn--primary" type="button" data-picker-done>Done</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- TRACKER: confirm removal -->
+  <dialog class="confirm" id="tracker-confirm" aria-labelledby="tracker-confirm-title" aria-describedby="tracker-confirm-text">
+    <div class="confirm__panel">
+      <span class="confirm__icon" data-icon="trash" data-icon-size="26" aria-hidden="true"></span>
+      <h2 id="tracker-confirm-title">Remove from Tracker?</h2>
+      <p id="tracker-confirm-text" data-confirm-text></p>
+      <div class="confirm__actions">
+        <button class="btn btn--ghost" type="button" data-confirm-cancel>Cancel</button>
+        <button class="btn btn--danger" type="button" data-confirm-ok>Remove</button>
+      </div>
+    </div>
   </dialog>
 
   <div class="toast-region" popover="manual" aria-live="polite" data-toast-region></div>

@@ -13,6 +13,8 @@ import { hydrateIcons } from './ui/icons.js';
 import { initModal } from './ui/modal.js';
 import { initNav } from './ui/nav.js';
 import { initRecent } from './ui/recent.js';
+import { initTracker } from './ui/tracker.js';
+import { initStatisticsDashboard } from './ui/statistics-dashboard.js';
 
 hydrateIcons();
 initNav();
@@ -22,6 +24,8 @@ initModal();
 const discover = initDiscover();
 initCollections();
 initRecent();
+initTracker();
+initStatisticsDashboard();
 
 initHero({
   onSearch: (query) => discover.show({ query, genre: ALL_GENRES, platform: ALL_PLATFORMS }),

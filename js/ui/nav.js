@@ -1,6 +1,6 @@
 import { qs, qsa } from '../core/dom.js';
 
-const SECTIONS = ['home', 'discover', 'library', 'wishlist'];
+const SECTIONS = ['home', 'discover', 'library', 'wishlist', 'statistics'];
 const MOBILE_QUERY = '(max-width: 860px)';
 
 /** Header: scroll state, mobile menu, and active-section highlighting. */
